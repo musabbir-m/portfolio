@@ -27,9 +27,9 @@ export default function Home() {
       <Header onOpenPalette={() => setPaletteOpen(true)} />
       <main id="main">
         <Hero />
+        <Timeline />
         <Work />
         <Research />
-        <Timeline />
         <Skills />
         <About />
         <ContactCta />

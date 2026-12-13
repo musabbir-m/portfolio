@@ -13,8 +13,8 @@ export const experience: ExperienceItem[] = [
     role: 'Technical Support Agent',
     company: 'Zepto Apps',
     product: 'Zepto Product Personalizer — a Shopify app',
-    period: '2021 — 2023',
-    duration: 'About 2.5 years',
+    period: '2024 — Present',
+    duration: 'Ongoing',
     bullets: [
       'Placeholder: resolved technical queries for merchants customising products, from setup to advanced configuration.',
       'Placeholder: reproduced and escalated bugs with clear reports, closing the loop between support and engineering.',
@@ -25,7 +25,7 @@ export const experience: ExperienceItem[] = [
     role: 'IT Executive',
     company: 'Aemers Admission LLC',
     product: '',
-    period: '2020 — 2021',
+    period: '2023 — 2024',
     duration: '1 year',
     bullets: [
       'Placeholder: kept day-to-day IT operations running across admission offices and staff workstations.',

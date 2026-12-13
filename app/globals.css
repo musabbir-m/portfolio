@@ -79,6 +79,13 @@
     letter-spacing: -0.03em;
     font-weight: 800;
   }
+  /* Section titles: big editorial names with the cobalt dot */
+  .text-section {
+    font-size: clamp(2rem, 4.8vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+  }
 }
 
 /* Scroll progress bar */

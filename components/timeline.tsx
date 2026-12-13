@@ -59,7 +59,12 @@ export function Timeline() {
 
   return (
     <Section id="experience">
-      <SectionHeading id="experience" number="03" title="Experience" />
+      <SectionHeading
+        id="experience"
+        number="01"
+        title="Experience"
+        tagline="Where I've worked, and what I did there."
+      />
       <div ref={trackRef} className="relative mt-12 border-l border-line pl-8 md:pl-12">
         {/* progress line drawn over the static track as the section scrolls */}
         <span

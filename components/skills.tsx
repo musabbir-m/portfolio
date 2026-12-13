@@ -45,7 +45,12 @@ function SkillChips({ skills }: { skills: string[] }) {
 export function Skills() {
   return (
     <Section id="skills">
-      <SectionHeading id="skills" number="04" title="Skills" />
+      <SectionHeading
+        id="skills"
+        number="04"
+        title="Skills"
+        tagline="The tools and craft behind the work."
+      />
       <div className="mt-12 grid gap-10 md:grid-cols-2">
         {skillGroups.map((group, i) => (
           <div key={group.label}>

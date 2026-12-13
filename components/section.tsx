@@ -1,7 +1,8 @@
 'use client';
 
+import { ReactNode, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { ReactNode } from 'react';
+import { gsap, SplitText, useIsoLayoutEffect } from '@/lib/gsap';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -28,40 +29,73 @@ export function Reveal({
   );
 }
 
-/** Numbered section header with thin divider, e.g. "01 / Work". */
+/** Numbered section header: mono index, big animated name, optional tagline. */
 export function SectionHeading({
   number,
   title,
+  tagline,
   id,
 }: {
   number: string;
   title: string;
+  tagline?: string;
   id: string;
 }) {
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
+  useIsoLayoutEffect(() => {
+    const split = titleRef.current
+      ? new SplitText(titleRef.current, { type: 'words', mask: 'words' })
+      : null;
+
+    let tween: gsap.core.Tween | undefined;
+    if (split?.words) {
+      tween = gsap.fromTo(split.words, { yPercent: 110 }, {
+        yPercent: 0,
+        duration: 0.8,
+        ease: 'expo.out',
+        stagger: 0.06,
+        scrollTrigger: {
+          trigger: titleRef.current,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+        },
+      });
+    }
+
+    return () => {
+      tween?.scrollTrigger?.kill();
+      tween?.kill();
+      split?.revert();
+    };
+  }, []);
+
   return (
     <div className="border-t border-line pt-6">
-      <div className="flex items-baseline gap-4">
-        <motion.span
-          className="font-mono-label text-cobalt"
-          initial={{ opacity: 0, y: 8 }}
+      <motion.span
+        className="font-mono-label text-cobalt"
+        initial={{ opacity: 0, y: 8 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.4, ease: EASE }}
+      >
+        {number}
+      </motion.span>
+      <h2 ref={titleRef} className="text-section mt-3">
+        {title}
+        <span className="text-cobalt">.</span>
+      </h2>
+      {tagline && (
+        <motion.p
+          className="mt-3 max-w-xl text-muted"
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.4, ease: EASE }}
+          transition={{ duration: 0.5, ease: EASE, delay: 0.15 }}
         >
-          {number}
-        </motion.span>
-        <span className="reveal-mask">
-          <motion.h2
-            className="text-h2 uppercase"
-            initial={{ y: '110%' }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.7, ease: EASE, delay: 0.05 }}
-          >
-            {title}
-          </motion.h2>
-        </span>
-      </div>
+          {tagline}
+        </motion.p>
+      )}
     </div>
   );
 }

@@ -19,9 +19,9 @@ export const site = {
 } as const;
 
 export const navItems = [
-  { id: 'work', label: 'Work', number: '01' },
-  { id: 'research', label: 'Research', number: '02' },
-  { id: 'experience', label: 'Experience', number: '03' },
+  { id: 'experience', label: 'Experience', number: '01' },
+  { id: 'work', label: 'Work', number: '02' },
+  { id: 'research', label: 'Research', number: '03' },
   { id: 'about', label: 'About', number: '05' },
   { id: 'contact', label: 'Contact', number: '06' },
 ] as const;

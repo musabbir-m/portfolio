@@ -177,16 +177,54 @@ function AlumniDashboardMockup() {
   );
 }
 
+/* 004–009 — Generic website mockup for web-app projects. */
+function WebAppMockup() {
+  return (
+    <div className="flex h-full w-full flex-col gap-3 bg-background p-4">
+      {/* nav */}
+      <div className="flex items-center justify-between" aria-hidden="true">
+        <div className="h-2 w-10 rounded-sm bg-ink/70" />
+        <div className="flex gap-2">
+          <div className="h-2 w-8 rounded-sm bg-line" />
+          <div className="h-2 w-8 rounded-sm bg-line" />
+          <div className="h-2 w-8 rounded-sm bg-line" />
+        </div>
+      </div>
+      {/* hero */}
+      <div className="flex flex-col items-center gap-2 py-2" aria-hidden="true">
+        <div className="h-3 w-2/3 rounded-sm bg-cobalt/70" />
+        <div className="h-2 w-1/2 rounded-sm bg-line" />
+        <div className="mt-1 flex gap-2">
+          <div className="h-4 w-14 rounded-sm bg-cobalt" />
+          <div className="h-4 w-14 rounded-sm border border-line" />
+        </div>
+      </div>
+      {/* content cards */}
+      <div className="grid flex-1 grid-cols-3 gap-2" aria-hidden="true">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="rounded-md border border-line p-2">
+            <div className="h-6 w-full rounded-sm bg-muted/15" />
+            <div className="mt-1.5 h-1.5 w-3/4 rounded-sm bg-line" />
+            <div className="mt-1 h-1.5 w-1/2 rounded-sm bg-line" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const MOCKUPS: Record<MockupKind, () => React.ReactElement> = {
   'flood-map': FloodMapMockup,
   'agent-diagram': AgentDiagramMockup,
   'alumni-dashboard': AlumniDashboardMockup,
+  'web-app': WebAppMockup,
 };
 
 const MOCKUP_TITLES: Record<MockupKind, string> = {
   'flood-map': 'flood-dashboard.app / live-extent',
   'agent-diagram': 'agent-coordinator / run-42',
   'alumni-dashboard': 'alumni-platform / profile',
+  'web-app': 'live-demo / home',
 };
 
 export function BrowserMockup({ kind }: { kind: MockupKind }) {

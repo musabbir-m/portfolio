@@ -5,7 +5,12 @@ import { Reveal, Section, SectionHeading } from '@/components/section';
 export function About() {
   return (
     <Section id="about">
-      <SectionHeading id="about" number="05" title="About" />
+      <SectionHeading
+        id="about"
+        number="05"
+        title="About"
+        tagline="The person behind the portfolio."
+      />
       <div className="mt-12 grid items-start gap-12 md:grid-cols-2">
         <Reveal>
           <div className="space-y-5 leading-relaxed text-muted">

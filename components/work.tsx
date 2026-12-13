@@ -6,7 +6,12 @@ import { Section, SectionHeading } from '@/components/section';
 export function Work() {
   return (
     <Section id="work">
-      <SectionHeading id="work" number="01" title="Featured Work" />
+      <SectionHeading
+        id="work"
+        number="02"
+        title="Featured Work"
+        tagline="Selected projects, designed, built, and shipped."
+      />
       <div className="mt-4">
         {projects.map((project, i) => (
           <ProjectCard key={project.number} project={project} index={i} />
