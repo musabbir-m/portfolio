@@ -1,0 +1,1 @@
+- For UI effects, prefers verification of actual visible/runtime behavior rather than relying only on compilation or bundle inspection. Confidence: 0.9

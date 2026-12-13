@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design tokens — retheme here.
+   Base: pure black/white. Accents only on buttons, tags,
+   links on hover, and inside project mockups.
+   ============================================================ */
+:root {
+  --background: #ffffff;
+  --ink: #0a0a0a;
+  --line: #e5e5e5;
+  --muted: #525252;
+
+  --accent: #2b4eff;        /* cobalt — primary actions */
+  --accent-ink: #ffffff;    /* text on cobalt */
+  --teal: #2dd4bf;
+  --amber: #f59e0b;
+
+  --radius: 8px;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Animation timing (ms) — single source for customisations */
+  --dur-fast: 200ms;
+  --dur-med: 400ms;
+  --dur-slow: 700ms;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --ink: #fafafa;
+  --line: #262626;
+  --muted: #a3a3a3;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--background);
+    color: var(--ink);
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .font-mono-label {
+    font-family: var(--font-jetbrains), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  /* Fluid display type: hero name scales 3rem → 9rem */
+  .text-display {
+    font-size: clamp(3rem, 12vw, 9rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+  }
+  .text-h2 {
+    font-size: clamp(1.75rem, 4.5vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+  }
+}
+
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  z-index: 60;
+}
+
+/* Skills marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 30s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Balloon-style contact icons: sway around their top thread anchor */
+@keyframes balloon-sway {
+  0%, 100% { transform: rotate(2.5deg); }
+  50% { transform: rotate(-2.5deg); }
+}
+@keyframes balloon-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.balloon-arm {
+  transform-origin: top center;
+  animation: balloon-sway 4s ease-in-out infinite;
+}
+.balloon-body {
+  animation: balloon-bob 4s ease-in-out infinite;
+}
+
+/* Flood shape pulse in map mockup */
+@keyframes flood-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+.flood-pulse {
+  animation: flood-pulse 3s ease-in-out infinite;
+}
+
+/* Masked line-by-line reveal */
+.reveal-mask {
+  display: block;
+  overflow: hidden;
+}
